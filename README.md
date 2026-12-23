@@ -11,6 +11,17 @@
 
 ---
 
+## 下载（免安装）
+
+- **直接下载**：[bafen-v1.0.0.zip](https://github.com/Dongshuiz/shuzhi-xiaozu-zjw/releases/download/v1.0.0/bafen-v1.0.0.zip)（139 MB，解压即用）
+- **或者双击 `install.bat`**：自动拉取最新版，解压到桌面并启动
+- 解压后双击 `八分钟.exe`；首次也可以点 `启动（首次请用这个）.bat`
+- 所有版本：[Releases](https://github.com/Dongshuiz/shuzhi-xiaozu-zjw/releases)
+
+> 需要 Windows 10/11 64 位；动画放映需本机装有 PowerPoint 或 WPS。
+
+---
+
 ## 功能
 
 ### 讲稿与文稿库
