@@ -28,8 +28,15 @@ Write-Host ("最新版本：" + $rel.tag_name + "  " + $asset.name + "  " + [mat
 $tmp = Join-Path $env:TEMP $asset.name
 $url = $asset.browser_download_url
 Write-Host ('正在下载到 ' + $tmp) -ForegroundColor Cyan
-$ProgressPreference = 'Continue'
-Invoke-WebRequest -Uri $url -Headers @{ 'User-Agent' = $ua } -OutFile $tmp
+$curl = Get-Command curl.exe -ErrorAction SilentlyContinue
+if ($curl) {
+  # 断点续传 + 多次重试：GitHub 下载在国内网络下容易中途断开
+  & $curl.Source -L --fail --retry 5 --retry-all-errors --retry-delay 3 -C - -o $tmp $url
+  if ($LASTEXITCODE -ne 0) { throw ('下载失败，退出码 ' + $LASTEXITCODE) }
+} else {
+  $ProgressPreference = 'Continue'
+  Invoke-WebRequest -Uri $url -Headers @{ 'User-Agent' = $ua } -OutFile $tmp
+}
 
 if (-not $Dest) { $Dest = [Environment]::GetFolderPath('Desktop') }
 Write-Host ('正在解压到 ' + $Dest) -ForegroundColor Cyan
