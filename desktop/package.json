@@ -1,0 +1,9 @@
+﻿{
+  "name": "bafen-desktop",
+  "productName": "八分钟",
+  "version": "1.0.0",
+  "description": "八分钟 · 答辩提词与排练助手",
+  "main": "main.js",
+  "author": "第 X 组",
+  "license": "MIT"
+}

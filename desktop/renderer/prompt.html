@@ -1,0 +1,63 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self';" />
+<title>悬浮计时</title>
+<style>
+  :root{--ok:#3DDC97;--warn:#F2C14E;--bad:#FF6B6B;--pbg:#0B0F14;--pfg:#E8EDF4;--pcard:#0D1117}
+  html,body{margin:0;height:100%;overflow:hidden;background:var(--pbg)}
+  body{font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:var(--pfg);user-select:none}
+  .win{-webkit-app-region:drag;cursor:move;height:100%;display:flex;flex-direction:column;padding:8px 12px 10px;box-sizing:border-box;
+       border:1px solid rgba(255,255,255,.10);background:var(--pcard)}
+  .top{display:flex;align-items:center;font-size:11px;color:#8A94A6;-webkit-app-region:drag;cursor:move}
+  .top .p{font-variant-numeric:tabular-nums}
+  .top .b{margin-left:auto;display:flex;gap:6px;-webkit-app-region:no-drag}
+  .win button{-webkit-app-region:no-drag;cursor:pointer}
+  .script{-webkit-app-region:drag}
+  .top button{background:rgba(255,255,255,.14);border:0;color:#C8D2E0;font:inherit;font-size:11px;
+       padding:4px 8px;border-radius:6px;cursor:pointer}
+  .top button:hover{background:rgba(255,255,255,.16);color:#fff}
+  .mid{display:flex;align-items:baseline;gap:8px;margin-top:4px;min-width:0;-webkit-app-region:drag;cursor:move}
+  .big{font-size:42px;font-weight:800;line-height:1;letter-spacing:-2px;font-variant-numeric:tabular-nums}
+  .big.warn{color:var(--warn)}
+  .big.bad{color:var(--bad)}
+  .unit{font-size:11px;color:#8A94A6;white-space:nowrap}
+  .total{margin-left:auto;font-size:11px;color:#8A94A6;font-variant-numeric:tabular-nums}
+  .total.bad{color:var(--bad)}
+  .bar{height:4px;border-radius:2px;background:rgba(255,255,255,.10);margin-top:10px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .2s linear}
+  .bar i.warn{background:var(--warn)}
+  .bar i.bad{background:var(--bad)}
+  /* 讲稿区可滚动（所以不能设 drag，否则收不到滚轮事件） */
+  .script{margin-top:8px;flex:1;overflow-y:auto;overflow-x:hidden;font-size:13px;line-height:1.55;color:var(--pfg);
+          opacity:.92;white-space:pre-wrap;word-break:break-word;-webkit-app-region:no-drag;cursor:auto;
+          padding-right:4px}
+  .script::-webkit-scrollbar{width:5px}
+  .script::-webkit-scrollbar-thumb{background:rgba(255,255,255,.22);border-radius:3px}
+  .script::-webkit-scrollbar-track{background:transparent}
+  .script .h{font-size:11px;color:#8A94A6;margin-bottom:2px;opacity:.9}
+  .script .b{white-space:pre-wrap}
+</style>
+</head>
+<body>
+  <div class="win" id="win">
+    <div class="top">
+      <span class="p" id="page">— / —</span>
+      <div class="b">
+        <button id="pause" title="暂停 / 继续（空格）">⏸</button>
+        <button id="main" title="Ctrl+Alt+M 显示主窗口">主窗</button>
+        <button id="close" title="关闭">✕</button>
+      </div>
+    </div>
+    <div class="mid">
+      <div class="big" id="remain">0:30</div>
+      <div class="unit">本页剩余</div>
+      <div class="total" id="total">总 8:00</div>
+    </div>
+    <div class="bar"><i id="fill"></i></div>
+    <div class="script" id="script"></div>
+  </div>
+<script src="prompt.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+node_modules/
+pnpm-lock.yaml.bak
+*.log
+dist/
+_qa/
+_debug/
+_backup/
+_archive/
+_MEI*/
+Thumbs.db
+.DS_Store
